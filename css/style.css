@@ -319,42 +319,54 @@ header {
    8. PROJECTS SECTION
 ========================================== */
 
-.projects {
-    background: var(--white);
-}
-
-.projects-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-    max-width: 1000px;
-    margin: auto;
-}
 
 .project-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    padding: 35px;
-    border-radius: 10px;
-    transition: all 0.3s ease;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 35px rgba(20, 43, 74, 0.09);
-    border-color: #B9CCF7;
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+.project-number {
+  color: #2563EB;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 15px;
 }
 
 .project-card h3 {
-    color: var(--primary);
-    font-size: 20px;
-    margin-bottom: 12px;
+  color: #142B4A;
+  margin-bottom: 12px;
 }
 
 .project-card p {
-    color: var(--muted);
-    font-size: 14px;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-tags span {
+  background: #eff6ff;
+  color: #2563EB;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 
 
 /* ==========================================
@@ -643,5 +655,24 @@ html {
 #form-status {
     margin-top: 15px;
     font-weight: 600;
+}
+
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    color: #2563EB;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #142B4A;
+    transform: translateY(-3px);
 }
 
