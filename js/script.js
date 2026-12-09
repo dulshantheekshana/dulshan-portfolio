@@ -91,18 +91,19 @@ window.addEventListener("scroll", updateActiveLink);
 // 4. SCROLL TO TOP BUTTON
 // =====================================
 
+
+// =====================================
+// 4. SCROLL TO TOP BUTTON
+// =====================================
+
 const scrollTopButton = document.getElementById("scroll-top");
 
 window.addEventListener("scroll", function () {
 
     if (window.scrollY > 300) {
-
         scrollTopButton.style.display = "block";
-
     } else {
-
         scrollTopButton.style.display = "none";
-
     }
 
 });
@@ -110,11 +111,9 @@ window.addEventListener("scroll", function () {
 scrollTopButton.addEventListener("click", function () {
 
     window.scrollTo({
-
         top: 0,
-
+        left: 0,
         behavior: "smooth"
-
     });
 
 });
@@ -125,3 +124,46 @@ scrollTopButton.addEventListener("click", function () {
 updateActiveLink();
 
 console.log("Portfolio JavaScript loaded successfully!");
+
+
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const status = document.getElementById("form-status");
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+
+        status.textContent = "Sending...";
+        status.style.color = "#2563EB";
+        submitButton.disabled = true;
+
+        fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                status.textContent = "Message sent successfully!";
+                status.style.color = "green";
+                contactForm.reset();
+            } else {
+                status.textContent = "Unable to send. Please try again.";
+                status.style.color = "red";
+            }
+        })
+        .catch(() => {
+            status.textContent = "Network error. Please try again.";
+            status.style.color = "red";
+        })
+        .finally(() => {
+            submitButton.disabled = false;
+        });
+    });
+}
+
