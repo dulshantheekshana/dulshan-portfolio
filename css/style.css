@@ -676,3 +676,33 @@ html {
     transform: translateY(-3px);
 }
 
+
+/* 404 Error Page */
+
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: #F4F7FB;
+}
+
+.error-page h1 {
+    font-size: 100px;
+    color: #2563EB;
+    margin-bottom: 10px;
+}
+
+.error-page h2 {
+    color: #142B4A;
+    margin-bottom: 15px;
+}
+
+.error-page p {
+    color: #64748b;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
